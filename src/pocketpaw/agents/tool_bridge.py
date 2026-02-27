@@ -27,7 +27,6 @@ _EXCLUDED_TOOLS = frozenset(
         "WriteFileTool",
         "ListDirTool",
         "BrowserTool",
-        "DesktopTool",
     }
 )
 

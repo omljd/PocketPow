@@ -83,7 +83,9 @@ def get_token_path() -> Path:
 class Settings(BaseSettings):
     """PocketPaw settings with env and file support."""
 
-    model_config = SettingsConfigDict(env_prefix="POCKETPAW_", env_file=".env", extra="ignore")
+    # Only use .env file if it exists to avoid encoding errors
+    env_file: str | None = ".env" if Path(".env").exists() else None
+    model_config = SettingsConfigDict(env_prefix="POCKETPAW_", env_file=env_file, extra="ignore")
 
     # Telegram
     telegram_bot_token: str | None = Field(
